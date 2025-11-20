@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Indie+Flower&family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Special+Gothic+Expanded+One&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+        href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+
+    <link rel="stylesheet" href="css/painel.css">
+    <link rel="stylesheet" href="css/ids.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/celular.css">
+    <link rel="stylesheet" href="css/modais.css">
+    <link rel="stylesheet" href="css/notification.css">
+    <link rel="stylesheet" href="css/dashboardBar.css">
+    <link rel="stylesheet" href="css/loader.css">
+    <link rel="stylesheet" href="css/darkmode.css">
+    <link rel="stylesheet" href="css/variaveis.css">
+
+    <link rel="icon" type="icon" href="logoBag.png">
+
+    <title>Controle de estoque - PVD</title>
+
+</head>
+
+<body>
+
+    <!-- Tela de carregamento -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <span>Carregando...</span>
+    </div>
+
+    <!-- Notificação -->
+
+    <div class="notf" id="sucess">
+        <ul>
+            <li id="icon-notf-sucess"><i class="bi bi-bag-plus-fill"></i></li>
+            <li>Produto adicionado</li>
+        </ul>
+
+    </div>
+    <div class="notf" id="save-info">
+        <ul>
+            <li id="icon-notf-sucess"><i class="bi bi-floppy-fill"></i></li>
+            <li>Configurações salvas</li>
+        </ul>
+
+    </div>
+    <div class="notf" id="warning">
+        <ul>
+            <li id="icon-notf"><i class="bi bi-info-circle-fill"></i></li>
+            <li>Produto cadastrado</li>
+        </ul>
+    </div>
+    <div class="notf" id="finish-cart-buy">
+        <ul>
+            <li id="icon-notf"><i class="bi bi-cart-check-fill"></i></li>
+            <li>Compra finalizada!</li>
+        </ul>
+    </div>
+    <div class="notf" id="restart">
+        <ul>
+            <li id="icon-notf"><i class="bi bi-exclamation-triangle-fill"></i></li>
+            <li>Informações atualizadas</li>
+        </ul>
+    </div>
+    <div class="notf" id="delleted">
+        <ul>
+            <li><i class="bi bi-trash3-fill"></i></li>
+            <li>Item removido</li>
+        </ul>
+    </div>
+
+    <!-- 🔘 Botões de exemplo -->
+
+    <!--
+    <button onclick="mostrarNotificacao('sucess')">Mostrar sucesso</button>
+    <button onclick="mostrarNotificacao('save-info')">Mostrar editSalvo</button>
+    <button onclick="mostrarNotificacao('warning')">Mostrar erro</button>
+    <button onclick="mostrarNotificacao('restart')">Mostrar restart</button>
+    <button onclick="mostrarNotificacao('delleted')">Mostrar exclusão</button>
+-->
+
+
+    <!--Painel lateral esquerdo-->
+
+    <aside class="esquerda">
+
+        <!--Lista de botões da barra lateral esquerda-->
+        <div class="barra-lateral">
+
+            <div class="profile-adm">
+
+                <div id="preview">
+                    <p>Sem foto</p>
+                </div>
+                <!-- Adicione este input file no body -->
+
+                <!-- <input type="file" id="foto-esquerda-input" accept="image/*" style="display:none;"> -->
+
+
+                <div class="ifos-adm">
+                    <span class="amdname" id="admname">BolExpert</span>
+                    <span id="emailadm">Administrador</span>
+                </div>
+            </div>
+
+            <div class="painelcontrol">
+
+                <ul class="tabs">
+
+                    <li id="Cadastro" onclick="register()">
+                        <i class="bi bi-cloud-arrow-down"></i>
+                        <span>Adicionar</span>
+                    </li>
+
+                    <li id="abrir-pesquisa-btn-sidebar" class="abrir-pesquisa-btn">
+                        <i class="bi bi-search"></i>
+                        <span>Pesquisar</span>
+                    </li>
+
+                    <!-- <li id="myStore" onclick="myStore()">
+                        <i class="bi bi-building"></i>
+                        <span>Minha loja</span>
+                    </li> -->
+
+                    <li id="dashboard" onclick="carrinhomodal()">
+                        <i class="bi bi-cart-check"></i>
+                        <span>Carrinho</span>
+                    </li>
+
+                    <!-- <li id="message" onclick="email()">
+                        <i class="bi bi-envelope"></i>
+                        <span>Mensagens</span>
+                    </li> -->
+
+                    <!-- <li id="" onclick="saleshistory()">
+                        <i class="bi bi-calendar2-week"></i>
+                        <span>Histórico</span>
+                    </li> -->
+
+                    <li id="agenda" onclick="agenda()">
+                        <i class="bi bi-calendar2-week"></i>
+                        <span>Agenda</span>
+                    </li>
+
+
+                    <li id="musics" onclick="playermusic()">
+                        <i class="bi bi-file-earmark-music"></i>
+                        <span>Música</span>
+                    </li>
+
+
+                    <li id="Cog" onclick="cog()">
+                        <i class="bi bi-gear"></i>
+                        <span>Preferências</span>
+                    </li>
+
+                    <!-- <li id=""><i class="bi bi-info-lg"></i>
+                        <span>ajuda</span>
+                    </li> -->
+
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="btn-out" id="btn-out">
+
+            <button id="logout" onclick="sair()"><i class="bi bi-box-arrow-left"></i>Sair</button>
+
+        </div>
+
+
+    </aside>
+
+    <!--Conteúdo principal-->
+
+    <main>
+
+        <!--Dashboard-->
+        <div class="dashboard" id="dashboard">
+
+            <div class="nav-dash">
+
+                <div class="title-dash">
+
+                    <!-- <button id="darkModeToggle" style="position: static; bottom: 20px; right: 20px; padding: 10px;">
+                        🌙 Modo Escuro
+                    </button> -->
+
+                    <h3>Dashboard</h3>
+
+                    <span style="color: gray;">Veja seus marcus</span>
+
+                </div>
+
+                <div class="btn-dash-nav">
+
+                    <a href="app-release.apk" download id="button" id="b-apk" style="display: none;">
+                        <i class="bi bi-download"></i>Baixe o app
+                    </a>
+
+                    <button id="new-prod-dash" onclick="register()">
+                        <i class="bi bi-plus-lg"></i>
+                        <span>Criar</span>
+                    </button>
+
+                    <button id="reload-dash" onclick="location.reload()">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        <span>Atualizar</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="cards-dash">
+
+                <div class="card-dash" id="sales">
+
+                    <div class="title-dash-card">
+
+                        <span>Estoque</span>
+
+                        <i class="bi bi-basket2"></i>
+
+                    </div>
+
+
+                    <span id="byied">
+                        <b id="count-cart">0</b>
+                    </span>
+                </div>
+
+                <div class="card-dash" id="total-sales">
+
+                    <div class="title-dash-card">
+
+                        <span>Total a pagar</span>
+
+                        <i class="bi bi-currency-dollar"></i>
+
+                    </div>
+
+
+                    <span id="total-pay-div">
+                        <b id="total-pay">R$0</b>
+                    </span>
+                </div>
+
+                <div class="card-dash" id="total-vendas">
+
+                    <div class="title-dash-card">
+
+                        <span>Vendas</span>
+
+                        <i class="bi bi-bag-check"></i>
+
+                    </div>
+
+                    <span>
+                        <b id="buy-total">0 vendas</b>
+                    </span>
+
+                </div>
+
+                <div class="card-dash" id="buystotal">
+
+                    <div class="title-dash-card">
+
+                        <span>Ganhos totais</span>
+
+                        <i class="bi bi-cash-coin"></i>
+
+                    </div>
+
+
+                    <span id="buyied">
+                        <b id="buyssald">R$0</b>
+                    </span>
+
+                </div>
+
+                <!-- <div class="card-dash" id="total-all-dash">
+
+                    <div class="title-dash-card">
+
+                        <span>Total</span>
+
+                        <i class="bi bi-cash-coin"></i>
+
+                    </div>
+
+
+                    <div class="list-dash-all">
+
+                        <span id="sales-all-list">
+                            <b>Vendas: 0</b>
+                        </span>
+
+                        <span id="buyied-all-list">
+                            <b id="buyssald">R$0</b>
+                        </span>
+
+                    </div>
+
+                </div> -->
+
+                <!-- Botão para abrir o modal -->
+                <!-- <button id="openGoalModal" class="goal-btn">
+                    <i class="bi bi-send-plus"></i>
+                    <span>Definir Meta</span>
+                </button> -->
+
+            </div>
+
+            <div class="data-users" style="display: none;">
+
+                <ul>
+                    <li><i class="bi bi-envelope"></i> x@x.net</li>
+                    <li><i class="bi bi-telephone"></i>(99)99999-9999</li>
+                    <li></li>
+                </ul>
+            </div>
+        </div>
+
+        <!--Produtos-->
+
+        <div class="prods" id="prods">
+
+            <h2>Seus produtos</h2>
+
+            <div class="cards" id="cards">
+
+                <span>eijfi</span>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!--Modais-->
+
+    <!-- Pesquisa -->
+
+    <div class="search-modal" id="search-modal">
+
+        <div class="search-modal-content">
+
+            <button id="close-search-modal">&times;</button>
+
+            <h3>Pesquisar produto</h3>
+
+            <input type="text" id="search-input" placeholder="Digite o nome ou preço do produto">
+
+            <div id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Carrinho -->
+
+    <div class="carrinho" id="carrinho">
+        <div id="carrinho-buy">
+
+            <button class="fecharbtn" id="fecharbtn-cart">&times;</button>
+
+            <h1>Carrinho</h1>
+            <ul id="lista"></ul>
+            <p id="total">Total: R$0</p>
+            <button id="finishbuy" onclick="mostrarNotificacao('finish-cart-buy')">Finalizar</button>
+        </div>
+    </div>
+
+    <div class="player" id="player">
+
+        <div id="playermusic">
+            <button class="fecharbtn" id="fecharbtn-player">X</button>
+            <h2>🎶 Minha Playlist</h2>
+
+            <div class="upload-area-music" id="uploadAreaMusic">
+                <span class="upload-label">Clique aqui para adicionar músicas</span>
+                <!-- 🔒 Aceita SOMENTE MP3 -->
+                <input type="file" id="musicInput" accept=".mp3,audio/mpeg" multiple hidden>
+            </div>
+
+            <div class="search-music">
+                <label for="searchInput"><i class="bi bi-search"></i></label>
+                <input type="search" id="searchInput" placeholder="Buscar música...">
+            </div>
+
+            <ul id="playlist"></ul>
+            <audio id="audioPlayer" controls></audio>
+
+            <div>
+                <button id="nextBtn">⏭ Próxima</button>
+                <button id="clearAllBtn">🗑 Limpar Tudo</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!--EditAdm-->
+
+    <!-- MODAL DE HISTÓRICO DE VENDAS -->
+    <div class="salesHistoryModal" id="salesHistoryModal">
+        <div class="salesHistoryModal-m">
+            <div class="top-history">
+                <h3 style="margin-top:0;">📋 Histórico de Vendas</h3>
+
+                <div id="salesHistoryList" style="font-size:14px;"></div>
+
+                <div class="btn-history">
+                    <button id="clearSalesHistory">🗑️ Excluir histórico</button>
+                    <button class="fecharbtn" id="fecharbtn-salesHistory">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Cadastrar Produto-->
+
+    <div class="register-modal" id="register-modal">
+
+        <form id="form-produto" autocomplete="off">
+
+            <button class="fecharbtn" id="fecharbtn-register" type="button">&times;</button>
+
+            <h1>Cadastrar Produto</h1>
+
+            <div class="photo-user">
+
+                <!-- Input escondido -->
+                <input type="file" id="produto-imagem-input" accept="image/*" required style="display:none;">
+
+                <!-- Área clicável para selecionar imagem -->
+                <div class="upload-area-register" id="upload-area-register">
+
+                    <span>Clique para selecionar uma imagem</span>
+
+                    <img id="preview-img" src="" alt="Pré-visualização">
+                </div>
+
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="produto-nome-input" placeholder="Digite o nome do produto" maxlength="26"
+                    required>
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="produto-preco-input" placeholder="Valor R$" required>
+            </div>
+
+            <div class="input-box">
+                <input type="number" id="produto-quantidade-input" placeholder="Quantidade" min="1" required>
+            </div>
+
+            <div id="error-produto" style="text-align: start; color: #c00; margin-top:6px;"></div>
+
+            <button type="submit" class="btn-submit" id="btn-submit" onclick="mostrarNotificacao('warning')">Adicionar
+                Produto</button>
+
+        </form>
+
+    </div>
+
+    <!--Email-->
+
+    <!-- <div class="email" id="email">
+
+        <div class="email-div">
+
+            <button class="fecharbtn" id="fecharbtn-email" type="button">&times;</button>
+
+            <div class="email-box">
+
+                <span>Você ainda não tem mensagens</span>
+
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Agenda -->
+    <div class="agenda-modal" id="agenda-modal">
+
+        <div class="agenda-div">
+
+            <div class="agenda-container">
+
+                <button class="fecharbtn" id="fecharbtn-agenda">&times;</button>
+
+                <h1>Agenda</h1>
+
+                <div class="agenda-form">
+
+                    <input type="text" id="titulo" placeholder="Título do compromisso">
+
+                    <input type="date" id="data">
+
+                    <input type="time" id="hora" value="00:00">
+
+                    <button id="addBtn">Adicionar</button>
+
+                    <button id="del-agenda">Apagar tudo</button>
+
+                </div>
+
+            </div>
+
+            <div class="list-agenda">
+
+                <ul id="lista-agenda"></ul>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!--Preferencias-->
+    <div class="cog" id="cog">
+
+        <div class="panel-cog" id="panel-cog">
+
+            <button class="fecharbtn" id="fecharbtn-cog" onclick="mostrarNotificacao('save-info')">&times;</button>
+
+            <h1>Preferências</h1>
+
+            <div class="select-photo">
+
+                <h3>Perfil</h3>
+
+                <div class="opcoes">
+                    <img src="img/bvr.jpg" alt="Imagem 1" onclick="selecionarImagem('img/bvr.jpg')">
+                    <img src="img/Avatar3DM.jpg" alt="Imagem 2" onclick="selecionarImagem('img/Avatar3DM.jpg')">
+                    <img src="img/Avatar3DF.jpg" alt="Imagem 3" onclick="selecionarImagem('img/Avatar3DF.jpg')">
+
+                    <!-- opção personalizada -->
+                    <label for="uploadImg" class="uploadLabel">Escolher foto</label>
+                    <input type="file" id="uploadImg" accept="image/*" style="display:none">
+                </div>
+
+                <div class="save-info-adm">
+
+                    <input type="text" id="name-input-cog" placeholder="Nome social ou da loja" maxlength="15">
+
+                    <!-- <button id="submit" type="submit" onclick="mostrarNotificacao('save-info')">
+                        <i class="bi bi-floppy-fill"></i>
+                        <span>Salvar</span>
+                    </button> -->
+
+                </div>
+
+            </div>
+
+            <!-- <div class="user-ifo-adm" id="user-info-adm">
+
+                <h3>Suas informações</h3>
+
+                <input type="text" placeholder="Seu nome">
+                <input type="text">
+            </div> -->
+
+
+            <ul>
+
+                <h3>Opções</h3>
+
+                <li>
+                    <span>Finalizar <strong>Total de Ganhos e Vendas</strong> realizadas ao total</span>
+                    <!-- Botão de resetar ganhos totais -->
+                    <button id="reset-ganhos-btn" onclick="mostrarNotificacao('restart')">
+                        <i class="bi bi-database-x"></i>
+                        <span style="font-size: 15px;">Finalizar</span>
+                    </button>
+
+                </li>
+
+                <li>
+                    <span>Ativar modos de tela <strong>claro/escuro</strong></span>
+                    <button id="darkModeToggle">
+                        <i class="bi bi-claude"></i>
+                        <span>Padrão</span>
+                    </button>
+                </li>
+
+                <!-- <li>
+                    <span><strong>Apagar tudo</strong></span>
+                    <button id="resetAll">
+                        <i class="bi bi-trash"></i>
+                        <span style="font-size: 15px;">Deletar</span>
+                    </button>
+                </li> -->
+
+                <li>
+                    <span><strong>Apagar todo o estoque</strong></span>
+                    <button id="resetAll" onclick="deletarTudoAbsolutamente()">
+                        <i class="bi bi-trash"></i>
+                        <span style="font-size: 15px;">Deletar</span>
+                    </button>
+                </li>
+
+            </ul>
+
+
+            <!-- <input type="submit" id="edit-save" value="Salvar e sair"> -->
+
+        </div>
+
+    </div>
+
+    <!--Mobile-->
+
+    <!--Menu Mobile-->
+    <div class="mobile-menu">
+
+        <ul>
+
+            <li id="dashboard" onclick="carrinhomodal()">
+                <i class="bi bi-cart-check"></i>
+                <span>Carrinho</span>
+            </li>
+
+            <li id="abrir-pesquisa-btn-mobile" class="abrir-pesquisa-btn">
+                <i class="bi bi-search"></i>
+                <span>Buscar</span>
+            </li>
+
+            <li id="selected" onclick="register()">
+                <i class="bi bi-plus-lg"></i>
+                <span>Criar</span>
+            </li>
+
+
+
+            <li id="musics" onclick="playermusic()">
+                <i class="bi bi-file-earmark-music"></i>
+                <span>Músicas</span>
+            </li>
+
+            <!-- <li id="message">
+                <i class="bi bi-envelope"></i>
+            <    <span></span>
+            /li> -->
+
+            <!-- <li onclick="cog()">
+                <i class="bi bi-gear"></i>
+            <    <span></span>
+            /li> -->
+
+            <li onclick="sair()" id="logout">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Sair</span>
+            </li>
+        </ul>
+    </div>
+
+</body>
+
+
+<script src="javascript/modais.js"></script>
+<script src="javascript/pesquisa.js"></script>
+<script src="javascript/mask.js"></script>
+<script src="javascript/music.js"></script>
+<script src="javascript/carrinho.js"></script>
+<script src="javascript/subprods.js"></script>
+<script src="javascript/menuburger.js"></script>
+<script src="javascript/dashboard.js"></script>
+<script src="javascript/imageOpneForm.js"></script>
+<script src="javascript/pushnotification.js"></script>
+<script src="javascript/agenda.js"></script>
+<script src="javascript/darkmode.js"></script>
+<script src="javascript/links.js"></script>
+
+<script src="service-worker.js"></script>
+
+<!-- ResetAll -->
+
+<script>
+    function deletarTudoAbsolutamente() {
+        const confirmar = confirm("Tem certeza que deseja DELETAR ABSOLUTAMENTE TUDO?\nIsso inclui músicas, produtos, imagens e todos os dados armazenados.");
+
+        if (!confirmar) return;
+
+        try {
+            // 1️⃣ Limpa LocalStorage e SessionStorage
+            localStorage.clear();
+            sessionStorage.clear();
+
+            // 2️⃣ Remove cookies
+            document.cookie.split(";").forEach(cookie => {
+                const eqPos = cookie.indexOf("=");
+                const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
+                document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+            });
+
+            // 3️⃣ Exclui completamente o banco de músicas IndexedDB (PlayerDB)
+            const delRequest = indexedDB.deleteDatabase("PlayerDB");
+
+            delRequest.onsuccess = function () {
+                console.log("🎵 Banco de músicas excluído com sucesso.");
+            };
+            delRequest.onerror = function (e) {
+                console.warn("⚠️ Erro ao excluir o banco IndexedDB:", e);
+            };
+            delRequest.onblocked = function () {
+                alert("⚠️ Feche outras abas usando este site para concluir a exclusão total.");
+            };
+
+            // 4️⃣ Limpa elementos visuais do DOM
+            const selectors = [
+                ".cards", "#lista", "#playlist"
+            ];
+            selectors.forEach(sel => {
+                document.querySelectorAll(sel).forEach(el => el.innerHTML = "");
+            });
+
+            // 5️⃣ Reseta textos e imagens
+            document.querySelectorAll("#count-cart, #sald-cart, #buyssald").forEach(el => el.textContent = "0");
+            document.querySelectorAll(".profile-adm img").forEach(img => img.src = "");
+
+            // 6️⃣ Pausa o player de música
+            const audioPlayer = document.getElementById("audioPlayer");
+            if (audioPlayer) {
+                audioPlayer.pause();
+                audioPlayer.src = "";
+            }
+
+            // 7️⃣ Mensagem final e recarregar a página
+            setTimeout(() => {
+                alert("💣 Tudo foi DELETADO com sucesso!\nA página será recarregada limpa.");
+                location.reload();
+            }, 500);
+
+        } catch (erro) {
+            alert("❌ Erro ao deletar tudo: " + erro.message);
+            console.error(erro);
+        }
+    }
+</script>
+
+<!-- Logout -->
+
+<script>
+    // Bloqueia o acesso se não estiver logado
+    if (sessionStorage.getItem("logado") !== "true") {
+        window.location.href = "index.html";
+    }
+
+    // Função para sair
+    function sair() {
+        sessionStorage.removeItem("logado");
+        window.location.href = "index.html";
+    }
+</script>
+
+<!-- Tela de carregamento -->
+
+<script>
+    // Quando a página carregar completamente
+    window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        loader.classList.add("hidden"); // Oculta suavemente
+        setTimeout(() => loader.remove(), 800); // Remove do DOM
+    });
+</script>
+
+<!-- foto e nome-->
+<script>
+    let db;
+    const request = indexedDB.open("EscolhaDB", 3); // use só UMA versão, por exemplo 3
+
+    request.onupgradeneeded = function (e) {
+        db = e.target.result;
+
+        if (!db.objectStoreNames.contains("imagens")) {
+            db.createObjectStore("imagens", { keyPath: "id" });
+        }
+
+        if (!db.objectStoreNames.contains("nomes")) {
+            db.createObjectStore("nomes", { keyPath: "id" });
+        }
+    };
+
+    request.onsuccess = function (e) {
+        db = e.target.result;
+        carregarImagemSalva();
+        carregarNomeSalvo();
+    };
+
+    // ----------- FUNÇÕES IMAGENS -----------
+    function selecionarImagem(caminho) {
+        const preview = document.getElementById("preview");
+        preview.innerHTML = `<img src="${caminho}" alt="Imagem escolhida">`;
+
+        const tx = db.transaction("imagens", "readwrite");
+        const store = tx.objectStore("imagens");
+        store.put({ id: 1, imagem: caminho });
+    }
+
+    function carregarImagemSalva() {
+        const tx = db.transaction("imagens", "readonly");
+        const store = tx.objectStore("imagens");
+        const get = store.get(1);
+
+        get.onsuccess = function () {
+            const resultado = get.result;
+            if (resultado && resultado.imagem) {
+                const preview = document.getElementById("preview");
+                preview.innerHTML = `<img src="${resultado.imagem}" alt="Imagem escolhida">`;
+            }
+        };
+    }
+
+    document.getElementById("uploadImg").addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+            const imageData = event.target.result;
+            const preview = document.getElementById("preview");
+            preview.innerHTML = `<img src="${imageData}" alt="Imagem escolhida">`;
+
+            const tx = db.transaction("imagens", "readwrite");
+            const store = tx.objectStore("imagens");
+            store.put({ id: 1, imagem: imageData });
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // ----------- FUNÇÕES NOMES -----------
+    function salvarNome() {
+        const nomeInput = document.getElementById("name-input-cog").value.trim();
+        const admname = document.querySelector(".amdname");
+        if (nomeInput === "") return;
+
+        admname.textContent = nomeInput;
+
+        const tx = db.transaction("nomes", "readwrite");
+        const store = tx.objectStore("nomes");
+        store.put({ id: 1, nome: nomeInput });
+    }
+
+    function carregarNomeSalvo() {
+        const tx = db.transaction("nomes", "readonly");
+        const store = tx.objectStore("nomes");
+        const get = store.get(1);
+
+        get.onsuccess = function () {
+            const resultado = get.result;
+            if (resultado && resultado.nome) {
+                document.querySelector(".amdname").textContent = resultado.nome;
+                document.getElementById("name-input-cog").value = resultado.nome;
+            }
+        };
+    }
+
+    document.getElementById("name-input-cog").addEventListener("change", salvarNome);
+
+
+</script>
+
+<!-- offline -->
+
+<script>
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/service-worker.js")
+            .then(() => console.log("Service Worker registrado!"));
+    }
+</script>
+
+
+</html>

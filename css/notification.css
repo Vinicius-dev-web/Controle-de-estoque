@@ -1,0 +1,41 @@
+        /* Container de notificações */
+        #push-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Notificação individual */
+        .push-notification {
+            color: white;
+            background-color: #4C6EC0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            min-width: 250px;
+            max-width: 300px;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transform: translateY(-100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        /* Aparece deslizando */
+        .push-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Botão de fechar */
+        .push-notification .close-btn {
+            margin-left: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }

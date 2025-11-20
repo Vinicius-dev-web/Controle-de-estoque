@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+        href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Indie+Flower&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Special+Gothic+Expanded+One&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/ids.css">
+    <link rel="stylesheet" href="css/admlogin.css">
+    <link rel="stylesheet" href="css/loader.css">
+    <link rel="stylesheet" href="css/darkmode.css">
+    <link rel="stylesheet" href="css/variaveis.css">
+
+    <link rel="icon" type="icon" href="logoBag.png">
+
+    <title>Entrar - controle de estoque</title>
+
+    <style>
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #ddd;
+            border-top-color: #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #logo {
+
+            margin: 10px 0px;
+            
+            img {
+                width: 150px;
+                height: auto;
+                border-radius: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Tela de carregamento -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <span>Carregando...</span>
+    </div>
+
+    <nav id="index-nav">
+        <i class="bi bi-house-fill"></i>
+        <span>Local de acesso</span>
+    </nav>
+
+    <div class="error404">
+        <img src="img/errormobile.svg" alt="">
+
+        <span>Acesso negado. <br> Infelizmente este site não está disponível <br> para versões mobile.</span>
+    </div>
+
+
+    <!-- <button id="installBtn" style="display:none; position: fixed; top: 10px; right: 10px; z-index: 1000;">
+
+        Instalar App
+    </button>
+
+    <div class="img">
+
+        <img src="img/report.svg" alt="">
+
+    </div> -->
+
+    <div class="form-style" id="index-form-div">
+
+        <form>
+
+            <div class="info-user">
+
+                <div id="logo">
+                    <img src="img/Design sem nome.png" alt="">
+                </div>
+
+                <h2>Bem-vindo de volta!</h2>
+
+            </div>
+
+
+            <div class="input-box">
+
+                <input type="text" id="email" placeholder="Chave de acesso">
+
+                <i class="bi bi-key-fill"></i>
+
+            </div>
+
+            <div class="input-box">
+
+                <input type="password" id="password" placeholder="Senha de acesso">
+
+                <i class="bi bi-eye-fill" id="show-pwd" onclick="showpassword()"></i>
+
+            </div>
+
+            <button id="login-button" onclick="fazerLogin()">
+                Entrar
+            </button>
+
+            <span id="error"></span>
+        </form>
+
+    </div>
+
+
+</body>
+
+<script src="javascript/mask.js"></script>
+<script src="javascript/darkmode.js"></script>
+
+<script src="service-worker.js"></script>
+
+<!--Login-->
+
+<script>
+    function fazerLogin() {
+        const usuario = document.getElementById("email").value;
+        const senha = document.getElementById("password").value;
+
+        // Exemplo simples de validação
+        if (usuario === "user@net" && senha === "123") {
+            sessionStorage.setItem("logado", "true"); // 🔹 Troquei localStorage por sessionStorage
+            window.location.href = "painel.html";
+        } else {
+            document.getElementById("error").innerText = "Email ou Senha incorreta!";
+        }
+    }
+
+    // Se já estiver logado (na mesma aba), vai direto
+    if (sessionStorage.getItem("logado") === "true") {
+        window.location.href = "painel.html";
+    }
+</script>
+
+<!-- Loader -->
+<script>
+    // Quando a página carregar completamente
+    window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        loader.classList.add("hidden"); // Oculta suavemente
+        setTimeout(() => loader.remove(), 800); // Remove do DOM
+    });
+</script>
+
+<!-- offline -->
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/service-worker.js")
+      .then(() => console.log("Service Worker registrado!"));
+  }
+</script>
+
+</html>

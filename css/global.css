@@ -1,0 +1,241 @@
+* {
+    font-family: "Roboto", sans-serif;
+    box-sizing: border-box;
+    margin: 0px;
+    transition: .1s;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+input {
+    padding: 5px;
+}
+
+/* Notificações */
+
+.notf {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    right: 0;
+    margin: 20px 20px 0px 0px;
+    background-color: whitesmoke;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 15px 5px;
+
+    ul {
+        display: flex;
+
+        li {
+            margin: 0px 10px;
+            align-items: center;
+            font-size: 15px;
+            /* border: 1px solid #2b2b2b; */
+        }
+    }
+
+}
+
+#sucess {
+    display: none;
+    background-color: #18A34B;
+    border: none;
+
+    li {
+        color: #fff;
+    }
+
+}
+
+#save-info {
+    display: none;
+    background-color: #0866FF;
+    border: none;
+
+    li {
+        color: #fff;
+    }
+
+}
+
+#warning {
+    display: none;
+    background-color: #212529;
+    border: none;
+
+    li {
+        color: #fff;
+    }
+
+}
+
+#finish-cart-buy {
+    display: none;
+    background-color: #212529;
+    border: none;
+
+    li {
+        color: #fff;
+    }
+
+}
+
+#restart {
+    display: none;
+    border: none;
+    background-color: #C68B07;
+
+    li {
+        color: #fff;
+    }
+
+}
+
+#delleted {
+    display: none;
+    background-color: #DC2629;
+    border: none;
+
+    li {
+        color: #fff;
+    }
+
+}
+
+@keyframes descerNotf {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.slide-down {
+    animation: descerNotf 0.4s ease forwards;
+}
+
+
+#submit {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    background-color: #0866FF;
+    color: white;
+}
+
+#submit:hover {
+    background-color: #0057e4;
+}
+
+#edit-save {
+    width: 200px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    background-color: #0866FF;
+    color: white;
+}
+
+#edit-save:hover {
+    background-color: #0057e4;
+}
+
+#login-button {
+    width: 200px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-size: 15px;
+    background-color: #0866FF;
+    color: white;
+}
+
+#login-button:hover {
+    background-color: #0057e4;
+}
+
+button {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #c9c9c9;
+}
+
+li {
+    list-style: none;
+}
+
+i {
+    cursor: pointer;
+}
+
+/* Mini player - canto inferior esquerdo */
+#mini-player {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 99999;
+    display: block;
+    /* criado oculto pelo JS inicialmente */
+    font-family: inherit;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 8px 10px;
+    min-width: 220px;
+    max-width: 360px;
+    user-select: none;
+}
+
+#mini-player #mini-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#mini-player #mini-title {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#mini-player #mini-controls button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 6px;
+}
+
+#mini-player #mini-controls button:hover {
+    transform: translateY(-2px);
+}
+
+#mini-player[style*="display: none"] {
+    /* se escondido */
+    display: none !important;
+}
